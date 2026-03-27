@@ -1,0 +1,17 @@
+nelmio_api_doc:
+  areas:
+    path_patterns:
+      - ^/api(?!/doc$)
+  documentation:
+    info:
+      title: Task API
+      description: API de gestion de tâches pour le devoir final
+      version: 1.0.0
+    components:
+      securitySchemes:
+        bearerAuth:
+          type: http
+          scheme: bearer
+          bearerFormat: JWT
+    security:
+      - bearerAuth: []
