@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\TaskRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Annotation\Groups;
 
 #[ORM\Entity(repositoryClass: TaskRepository::class)]
 class Task
@@ -12,22 +13,24 @@ class Task
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['task:read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Groups(['task:read'])]
     private ?string $title = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['task:read'])]
     private ?string $description = null;
 
+    #[ORM\Column(length: 20)]
+    #[Groups(['task:read'])]
+    private ?string $status = 'todo';
+
     #[ORM\Column]
+    #[Groups(['task:read'])]
     private ?\DateTimeImmutable $createdAt = null;
-
-    #[ORM\Column]
-    private ?bool $isDone = null;
-
-    #[ORM\Column(length: 255)]
-    private ?string $status = "todo";
 
     #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'tasks')]
     #[ORM\JoinColumn(nullable: false)]
@@ -35,11 +38,8 @@ class Task
 
     public function __construct()
     {
-        // Respect de la consigne : valeur par défaut NOW()
         $this->createdAt = new \DateTimeImmutable();
-        // Respect de la consigne : status par défaut "todo"
-        $this->status = "todo";
-        $this->isDone = false;
+        $this->status = 'todo';
     }
 
     public function getId(): ?int
@@ -69,28 +69,6 @@ class Task
         return $this;
     }
 
-    public function getCreatedAt(): ?\DateTimeImmutable
-    {
-        return $this->createdAt;
-    }
-
-    public function setCreatedAt(\DateTimeImmutable $createdAt): static
-    {
-        $this->createdAt = $createdAt;
-        return $this;
-    }
-
-    public function isIsDone(): ?bool
-    {
-        return $this->isDone;
-    }
-
-    public function setIsDone(bool $isDone): static
-    {
-        $this->isDone = $isDone;
-        return $this;
-    }
-
     public function getStatus(): ?string
     {
         return $this->status;
@@ -99,6 +77,17 @@ class Task
     public function setStatus(string $status): static
     {
         $this->status = $status;
+        return $this;
+    }
+
+    public function getCreatedAt(): ?\DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+
+    public function setCreatedAt(\DateTimeImmutable $createdAt): static
+    {
+        $this->createdAt = $createdAt;
         return $this;
     }
 
